@@ -1,0 +1,69 @@
+/* ===== Лабораторна №2, варіант 15 ===== */
+
+/* --- Селектори тегів, !important, direction, unicode-bidi, line-height --- */
+body { background-color: #f5efe6; color: #333333; font-family: Arial, sans-serif;
+       direction: ltr; unicode-bidi: normal; line-height: normal; }
+h1 { color: darkgreen !important; }           /* !important перебиває inline-стиль */
+h2 { margin-bottom: 8px; border-bottom-width: thin; border-bottom-style: ridge; border-bottom-color: #8b5a2b; }
+p  { line-height: 1.5; }                      /* line-height: <число> */
+a  { display: inline; color: #0b5394; }
+a[href] { text-decoration: underline; }       /* [attr] */
+a:active { color: red; }                      /* :active */
+img { vertical-align: bottom; }
+
+/* --- Контекстні, дочірні, сусідні селектори, псевдокласи --- */
+h2 + p { font-style: italic; }                /* сусідній */
+.cards > .card { background-color: #fffaf0; } /* дочірній */
+p::first-line { font-weight: bold; }          /* ::first-line */
+p:first-child { color: #5a3a1a; }             /* :first-child */
+p:lang(uk) { color: #222222; }                /* :lang */
+article:first-of-type { margin-top: 1%; }     /* :first-of-type */
+article:last-of-type { border-bottom-style: none; }  /* :last-of-type */
+pre[title~="Прайс-лист"] { background-color: #eeeeee; }   /* [attr~=value] */
+abbr[lang|="uk"] { color: darkred; }          /* [attr|=value] */
+input:focus { outline-style: dashed; outline-width: 2px; background-color: #ffffcc; } /* :focus */
+input:invalid { border-color: red; }          /* :invalid */
+
+/* --- Блок-обгортка: поля, відступи, межі --- */
+#page { max-width: 900px; min-width: 320px; }
+.wrapper { margin-top: 2%; margin-right: 3%; margin-bottom: 15px;
+           padding-top: 10px; padding-right: 15px; padding-left: 15px;
+           border-width: thin; border-style: solid; border-color: #8b5a2b;
+           background-color: #ffffff; height: auto; overflow: visible; }
+section { margin-top: 20px; }
+aside { margin-right: 2%; }
+footer { border-top-width: 4px; border-top-style: solid; border-top-color: #8b5a2b; }
+nav { border-top-width: thin; border-top-style: dotted; }
+
+/* --- Картки: float, clear, межі ridge/outset/hidden/none --- */
+.cards { overflow: hidden; }
+.card { position: static; visibility: visible; width: 40%; max-width: 45%; min-width: 150px;
+        max-height: 300px; margin-right: 10px; margin-bottom: 1%;
+        padding-top: 8px; padding-right: 10px; padding-left: 12px;
+        border-width: 3px; border-top-width: 3px; border-left-width: thin;
+        border-left-color: #8b5a2b; border-bottom-color: #a67b5b; border-right-color: #c8a27a;
+        background-image: url("images/logo.png"); background-repeat: no-repeat;
+        background-attachment: scroll; background-size: 40px auto; background-position: 5px 5px; }
+.card-title::before { content: "\25B6  "; }   /* ::before */
+.card-1 { float: left; clear: none; border-left-style: ridge; border-right-style: outset; border-bottom-style: ridge; border-left-width: 6px; }
+.card-2 { float: right; clear: right; border-left-style: outset; border-right-style: ridge; border-bottom-style: outset; background-position: right; }
+.card-3 { float: left; border-left-style: hidden; border-right-style: hidden; border-bottom-style: hidden; background-position: left; }
+.card-4 { float: right; border-left-style: none; border-right-style: none; border-bottom-style: none; }
+
+/* --- Позиціювання, display, clip, visibility --- */
+#top-note { position: absolute; top: 5px; right: 10px; z-index: auto;
+            clip: rect(0px, 200px, 30px, 0px); background-color: yellow; }
+.banner { height: 100px; clear: right; background-image: url("images/logo.png");
+          background-repeat: no-repeat; background-position: 10px 5px; }
+.demo { max-height: none; height: 60px; overflow: hidden; }
+.d-none { display: none; }
+.d-listitem { display: list-item; margin-left: 20px; }
+.d-caption { display: table-caption; }
+.d-colgroup { display: table-column-group; }
+.d-runin { display: run-in; }                 /* не підтримується сучасними браузерами */
+.d-collapse { visibility: collapse; }
+.bidi { direction: ltr; unicode-bidi: embed; }
+.va-base { vertical-align: baseline; }
+.va-super { vertical-align: super; }
+.va-size { vertical-align: 4px; }
+.va-bottom { vertical-align: bottom; }

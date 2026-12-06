@@ -2,12 +2,15 @@
 <html lang="uk">
 <head>
   <meta charset="utf-8">
-  <meta name="Author" content="Ратошнюк Вікторія Василівна">
+  <meta name="Author" content="Прізвище Ім'я По батькові">
   <meta name="Description" content="Загальна інформація про фірму з виробництва меблів">
   <meta name="Keywords" content="меблі, виробництво меблів, фірма">
   <title>Про фірму «МебліДім»</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="page"><div class="wrapper">
+<div id="top-note">Варіант 15</div>
 
   <p>
     <a href="index.html">Автор</a> |
@@ -59,11 +62,29 @@
 
   <h2>Відгук покупця</h2>
 
+  <!-- blockquote не входить у варіант, тому використано q -->
   <p>
     Один із покупців сказав:
     <!-- q: title id class -->
     <q title="Відгук клієнта" id="review1" class="review">Меблі якісні, а доставка швидка</q>.
   </p>
+
+  <div class="cards">
+    <div class="card card-1"><h3 class="card-title">Диван «Комфорт»</h3><p>Тканина, 15000 грн</p></div>
+    <div class="card card-2"><h3 class="card-title">Стіл «Класик»</h3><p>Дуб, 8000 грн</p></div>
+    <div class="card card-3"><h3 class="card-title">Шафа «Лофт»</h3><p>ДСП, 12000 грн</p></div>
+    <div class="card card-4"><h3 class="card-title">Стілець «Мінімум»</h3><p>Бук, 1500 грн</p></div>
+  </div>
+  <div class="banner"></div>
+  <div class="demo">
+    <p>Приклад: м<span class="va-super">2</span>, <span class="va-base">база</span>, <span class="va-size">зсув</span>, <span class="va-bottom">низ</span>.
+    <span class="d-none">(прихований текст)</span> <span class="d-collapse">(згорнутий)</span> <bdo class="bidi" dir="ltr">LTR</bdo></p>
+    <ul><li class="d-listitem">Пункт зі display: list-item</li></ul>
+    <div class="d-caption">Підпис (table-caption)</div><div class="d-colgroup"></div><div class="d-runin">run-in</div>
+  </div>
+  <form>
+    <input type="email" required placeholder="Ваша пошта"> <button type="button">Надіслати</button>
+  </form>
 
   <h2>Контакти</h2>
 
@@ -74,5 +95,6 @@
     Пошта: <a href="mailto:info@meblidim.ua">info@meblidim.ua</a>
   </address>
 
+</div></div>
 </body>
 </html>

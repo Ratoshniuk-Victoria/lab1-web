@@ -81,3 +81,23 @@ ol#stages { list-style: upper-alpha inside; }                               /* l
 .counter-list li { counter-increment: item; }                               /* counter-increment */
 .counter-list li::before { content: counter(item) ") "; color: darkred; }  /* content */
 .old-marker::before { display: marker; marker-offset: 3em; }                /* marker-offset (застаріла, не підтримується) */
+
+
+/* ===== Лабораторна №4: таблиці ===== */
+table.tbl { border-collapse: collapse; table-layout: auto; empty-cells: show;
+            border: 2px solid #5a3a1a; speak-header: once; }        /* border-collapse, table-layout, empty-cells, speak-header */
+.tbl th, .tbl td { border: 1px solid #5a3a1a; text-align: center; padding: 4px; }
+.tbl caption { caption-side: top; padding: 6px; }                    /* caption-side */
+.t2 { border-collapse: separate; border-spacing: 4px 2px; table-layout: fixed; width: 60%; empty-cells: hide; }
+.t2 caption { caption-side: bottom; }
+.t2 th, .t2 td { border-style: dashed; }
+.d-table { display: table; border: 1px solid #8b5a2b; }              /* display: table-* */
+.d-caption2 { display: table-caption; caption-side: top; font-weight: bold; }
+.d-colgroup2 { display: table-column-group; }
+.d-col { display: table-column; width: 120px; }
+.d-head { display: table-header-group; background-color: #e8dcc8; }
+.d-body { display: table-row-group; }
+.d-foot { display: table-footer-group; background-color: #efe4cf; }
+.d-row { display: table-row; }
+.d-cell { display: table-cell; border: 1px solid #8b5a2b; padding: 4px; }
+.d-inline-table { display: inline-table; border: 1px solid #8b5a2b; margin-top: 10px; }

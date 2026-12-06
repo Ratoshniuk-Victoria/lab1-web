@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="Author" content="Ратошнюк Вікторія Василівна">
+  <meta name="Description" content="Меню веб-проєкту МебліДім">
+  <meta name="Keywords" content="меню, посилання, МебліДім">
+  <title>Меню сайту «МебліДім»</title>
+  <!-- link: charset title rel style href -->
+  <link charset="utf-8" title="Основний стиль" rel="stylesheet" style="display: none;" href="style.css">
+</head>
+<body>
+<div id="page"><div class="wrapper">
+<div id="top-note">Варіант 15</div>
+
+  <a id="menu-top"></a>
+  <!-- main: id -->
+  <main id="menu-main">
+    <h1>Меню сайту «МебліДім»</h1>
+
+    <!-- nav: id -->
+    <nav id="menu-nav">
+      <ul class="menu-list" title="Меню">
+        <li><a href="index.html" title="Сторінка автора" dir="ltr" rel="home" id="m-index">Сторінка автора</a></li>
+        <li><a href="firm.html" title="Про фірму" dir="ltr" rel="next" id="m-firm">Про фірму</a></li>
+        <li><a href="news.html" title="Новини" dir="ltr" rel="next" id="m-news">Новини</a></li>
+        <li><a href="lists.html" title="Списки" dir="ltr" rel="next" id="m-lists">Списки</a></li>
+        <li><a href="menu.html#menu-top" title="На початок цієї сторінки" dir="ltr" rel="self" id="m-self">Початок цієї сторінки (внутрішнє посилання)</a>
+          <ul>
+            <li><a href="#pages" title="Розділ Сторінки" dir="ltr" rel="section" id="m-pages">Розділ «Сторінки»</a></li>
+            <li><a href="#info" title="Розділ Інформація" dir="ltr" rel="section" id="m-info">Розділ «Інформація»</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <h2 id="pages">Сторінки</h2>
+    <p>Сайт складається зі сторінок: автор, про фірму, новини, списки та меню.</p>
+
+    <h2 id="info">Інформація</h2>
+    <p>Фірма «МебліДім» виробляє меблі для дому та офісу.</p>
+
+    <!-- menu + command: id checked disabled -->
+    <menu>
+      <command type="command" label="Друк" id="cmd-print" checked disabled>
+    </menu>
+
+    <p><a href="#menu-top" title="Нагору" dir="ltr" rel="top" id="to-top">Нагору</a></p>
+  </main>
+
+</div></div>
+</body>
+</html>

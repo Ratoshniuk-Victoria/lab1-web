@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="Author" content="Ратошнюк Вікторія Василівна">
+  <meta name="Description" content="Списки фірми з виробництва меблів">
+  <meta name="Keywords" content="списки, меблі, МебліДім">
+  <title>Списки фірми «МебліДім»</title>
+  <!-- link: charset title rel style href -->
+  <link charset="utf-8" title="Основний стиль" rel="stylesheet" style="display: none;" href="style.css">
+</head>
+<body>
+<div id="page"><div class="wrapper">
+<div id="top-note">Варіант 15</div>
+
+  <!-- nav: id -->
+  <nav id="site-nav">
+    <!-- a: title dir rel href id -->
+    <a href="index.html" title="Сторінка автора" dir="ltr" rel="home" id="nav-index">Автор</a> |
+    <a href="firm.html" title="Про фірму" dir="ltr" rel="next" id="nav-firm">Про фірму</a> |
+    <a href="news.html" title="Новини фірми" dir="ltr" rel="next" id="nav-news">Новини</a> |
+    <a href="lists.html" title="Поточна сторінка" dir="ltr" rel="self" id="nav-lists">Списки</a> |
+    <a href="menu.html" title="Меню сайту" dir="ltr" rel="contents" id="nav-menu">Меню</a>
+  </nav>
+
+  <!-- main: id -->
+  <main id="lists-main">
+    <h1>Списки фірми «МебліДім»</h1>
+
+    <!-- marquee: width bgcolor truespeed style height -->
+    <marquee width="600" bgcolor="#ffffcc" truespeed style="color: darkred;" height="30">Знижки на меблі до кінця місяця!</marquee>
+
+    <h2>1. Нумерований список: етапи виробництва меблів</h2>
+    <!-- ol: type="A" style id; li: dir style start compact -->
+    <ol type="A" style="color: #5a3a1a;" id="stages">
+      <li dir="ltr" style="font-weight: bold;" start="1" compact>Розробка ескізу</li>
+      <li dir="ltr" style="font-weight: bold;" start="2" compact>Вибір матеріалів</li>
+      <li dir="ltr" style="font-weight: bold;" start="3" compact>Розкрій заготовок</li>
+      <li dir="ltr" style="font-weight: bold;" start="4" compact>Збірка виробу</li>
+      <li dir="ltr" style="font-weight: bold;" start="5" compact>Контроль якості</li>
+    </ol>
+
+    <h2>2. Маркований список: матеріали (з вкладеним списком)</h2>
+    <!-- ul: class value=circle(type) compact title -->
+    <ul class="materials" type="circle" compact title="Матеріали фірми">
+      <li>Деревина
+        <ul class="nested">
+          <li>Дуб</li>
+          <li>Бук</li>
+        </ul>
+      </li>
+      <li>ДСП</li>
+      <li>Тканина</li>
+    </ul>
+
+    <h2>3. Список визначень: товари фірми</h2>
+    <p>Поля: вид, марка, матеріал, постачальник, ціна.</p>
+    <!-- dt: title id style; dd: style title lang -->
+    <dl>
+      <dt title="Диван" id="term1" style="font-weight: bold;">Диван, марка «Комфорт»</dt>
+      <dd style="margin-left: 30px;" title="Опис дивана" lang="uk">Матеріал: тканина; постачальник: ТОВ «ТекстильУа»; ціна: 15000 грн.</dd>
+      <dt title="Стіл" id="term2" style="font-weight: bold;">Стіл, марка «Класик»</dt>
+      <dd style="margin-left: 30px;" title="Опис стола" lang="uk">Матеріал: дуб; постачальник: ФОП Петренко; ціна: 8000 грн.</dd>
+      <dt title="Шафа" id="term3" style="font-weight: bold;">Шафа, марка «Лофт»</dt>
+      <dd style="margin-left: 30px;" title="Опис шафи" lang="uk">Матеріал: ДСП; постачальник: ТОВ «ДревПром»; ціна: 12000 грн.</dd>
+      <dt title="Стілець" id="term4" style="font-weight: bold;">Стілець, марка «Мінімум»</dt>
+      <dd style="margin-left: 30px;" title="Опис стільця" lang="uk">Матеріал: бук; постачальник: ФОП Іваненко; ціна: 1500 грн.</dd>
+    </dl>
+
+    <h2>4. Список dir (застарілий тег)</h2>
+    <!-- dir: id class -->
+    <dir id="catalog-dir" class="dir-list">
+      <li>Меблі для дому</li>
+      <li>Меблі для офісу</li>
+      <li>Меблі на замовлення</li>
+    </dir>
+
+    <h2>5. Список із графічним маркером і лічильником</h2>
+    <ul class="images-list">
+      <li>Безкоштовна доставка</li>
+      <li>Гарантія 2 роки</li>
+    </ul>
+    <ol class="counter-list">
+      <li>Оформіть замовлення</li>
+      <li>Узгодьте розміри</li>
+      <li>Отримайте меблі</li>
+    </ol>
+
+    <h2>6. Рядок без переносу</h2>
+    <!-- nobr: id -->
+    <p><nobr id="nobr1">Меблі «МебліДім» — якість, перевірена часом, і ціни, які приємно здивують.</nobr></p>
+
+    <p><a href="menu.html" title="Перейти до меню" dir="ltr" rel="contents" id="to-menu">Перейти до меню сайту</a></p>
+  </main>
+
+</div></div>
+</body>
+</html>

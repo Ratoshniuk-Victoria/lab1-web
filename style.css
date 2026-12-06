@@ -67,3 +67,17 @@ nav { border-top-width: thin; border-top-style: dotted; }
 .va-super { vertical-align: super; }
 .va-size { vertical-align: 4px; }
 .va-bottom { vertical-align: bottom; }
+
+
+/* ===== Лабораторна №3: списки, меню, посилання ===== */
+ul.materials { list-style-type: circle; list-style-position: outside; }      /* list-style-type, list-style-position */
+ul.nested { list-style-type: square; }
+ul.images-list { list-style-image: url("images/marker.png"); }              /* list-style-image */
+ol#stages { list-style: upper-alpha inside; }                               /* list-style (скорочений запис) */
+.dir-list li { list-style-type: disc; }
+.menu-list { list-style: square outside; }
+.menu-list a:hover, #site-nav a:hover { color: darkred; }
+.counter-list { counter-reset: item; list-style: none; }                    /* counter-reset */
+.counter-list li { counter-increment: item; }                               /* counter-increment */
+.counter-list li::before { content: counter(item) ") "; color: darkred; }  /* content */
+.old-marker::before { display: marker; marker-offset: 3em; }                /* marker-offset (застаріла, не підтримується) */

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Script-Type" content="text/javascript">
+  <meta name="Author" content="Ратошнюк Вікторія Василівна">
+  <meta name="Description" content="Лабораторна №8. Растрова графіка на полотні canvas">
+  <meta name="Keywords" content="canvas, растрова графіка, JavaScript, МебліДім">
+  <title>Canvas «МебліДім»</title>
+  <link rel="stylesheet" href="style.css">
+  <style> canvas { border: 1px dashed red; background: #fff; max-width: 100%; } button { margin-right: 8px; }</style>
+  <script src="canvas.js"></script>
+</head>
+<body>
+<div id="page"><div class="wrapper">
+<div id="top-note">Варіант 15</div>
+  <nav id="site-nav">
+    <a href="index.html">Автор</a> | <a href="firm.html">Про фірму</a> | <a href="news.html">Новини</a> | <a href="lists.html">Списки</a> | <a href="tables.html">Таблиці</a> | <a href="forms.html">Форми</a> | <a href="svg.html">SVG</a> | <a href="js.html">JavaScript</a> | <a href="canvas.html">Canvas</a> | <a href="media.html">Медіа</a> | <a href="menu.html">Меню</a>
+  </nav>
+  <main id="canvas-main">
+    <h1>Лабораторна №8. Растрові малюнки (canvas)</h1>
+    <p>Малюнок — той самий, що в лабораторній №6 (варіант 3). Клік по полотну додає ромб із градієнтом. Кнопка запускає трансформації: перше обертання квадрата зі зміною кольору, рух другого кола, обертання та масштабування трикутника, зміна розміру малого кола.</p>
+    <canvas id="drawingCanvas" width="800" height="500">Браузер не підтримує тег canvas</canvas>
+    <p>
+      <button type="button" id="btnAnim" onclick="toggleAnim()">Запустити трансформацію</button>
+      <button type="button" onclick="Add_Figure_Draw()">Додати фігуру</button>
+      <button type="button" onclick="clearExtra()">Прибрати додані</button>
+    </p>
+    <p><a href="menu.html">Перейти до меню сайту</a></p>
+  </main>
+</div></div>
+</body>
+</html>

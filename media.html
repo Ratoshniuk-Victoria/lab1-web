@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="Author" content="Ратошнюк Вікторія Василівна">
+  <meta name="Description" content="Лабораторна №9. Медіа-бібліотека фірми МебліДім">
+  <meta name="Keywords" content="audio, video, source, figure, embed, object, iframe, МебліДім">
+  <title>Медіа-бібліотека «МебліДім»</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    figure { margin: 10px 0; display: inline-block; vertical-align: top; }
+    figcaption { font-style: italic; color: #5a3a1a; padding: 4px 0; }
+    video { max-width: 100%; background: #000; }
+    .lib fieldset { margin: 10px 0; }
+  </style>
+  <script src="media.js"></script>
+</head>
+<body>
+<div id="page"><div class="wrapper">
+<div id="top-note">Варіант 15</div>
+  <nav id="site-nav">
+    <a href="index.html">Автор</a> | <a href="firm.html">Про фірму</a> | <a href="news.html">Новини</a> | <a href="lists.html">Списки</a> | <a href="tables.html">Таблиці</a> | <a href="forms.html">Форми</a> | <a href="svg.html">SVG</a> | <a href="js.html">JavaScript</a> | <a href="canvas.html">Canvas</a> | <a href="media.html">Медіа</a> | <a href="menu.html">Меню</a>
+  </nav>
+  <main id="media-main">
+    <h1>Лабораторна №9. Бібліотека аудіо та відео</h1>
+
+    <form id="libform" name="libform" class="lib" action="#" onsubmit="return false">
+      <fieldset>
+        <legend>Меню бібліотеки</legend>
+        <label for="issel">Аудіо:</label>
+        <select id="issel" onchange="playAudio()">
+          <optgroup label="Музика для відео-презентацій">
+            <option value="track1.mp3" selected>Трек 1 — 220 Гц, повільне тремоло</option>
+            <option value="track2.mp3">Трек 2 — 440 Гц, середнє тремоло</option>
+            <option value="track3.mp3">Трек 3 — 660 Гц, швидке тремоло</option>
+          </optgroup>
+        </select>
+        <input type="button" value="Відтворити аудіо" onclick="playAudio()"><br>
+        <label for="is_v_sel">Відео:</label>
+        <select id="is_v_sel" onchange="setVideo()">
+          <option value="clip1" selected>Тестове відео 1 (testsrc)</option>
+          <option value="clip2">Тестове відео 2 (кольорові смуги)</option>
+        </select>
+        <input type="button" value="Відтворити відео" onclick="playVideo()"><br>
+        <label for="vol">Гучність:</label>
+        <input type="range" id="vol" min="0" max="1" step="0.1" value="0.8" oninput="setVolume(this.value)">
+        <output id="volout" for="vol">80%</output><br>
+        <input type="checkbox" id="loop" name="loop" onchange="applyOptions()"><label for="loop"> Повтор</label>
+        <input type="checkbox" id="muted" name="muted" onchange="applyOptions()"><label for="muted"> Без звуку</label>
+        <input type="button" value="Зупинити все" onclick="stopAll()">
+      </fieldset>
+    </form>
+
+    <figure>
+      <audio id="mypl" controls preload="metadata">
+        Аудіотег не підтримується вашим браузером.
+        <source src="media/track1.mp3" type="audio/mpeg">
+        <source src="media/track1.ogg" type="audio/ogg; codecs=vorbis">
+      </audio>
+      <figcaption id="nowplaying">Зараз грає: Трек 1</figcaption>
+    </figure>
+    <figure>
+      <video id="myVideo1" tabindex="0" controls width="320" height="240" poster="media/poster1.jpg" preload="metadata"></video>
+      <figcaption>Відеоролик із бібліотеки (теги video + source)</figcaption>
+    </figure>
+
+    <h2>Перевірка підтримки відео</h2>
+    <div id="checkVideoResult"><button type="button" onclick="checkVideo()">Перевірка</button></div>
+
+    <h2>Теги embed, object, param, iframe, noembed</h2>
+    <figure>
+      <object data="media/clip2.mp4" type="video/mp4" width="320" height="240">
+        <param name="autoplay" value="false"><param name="controller" value="true">
+        <embed src="media/clip2.mp4" type="video/mp4" width="320" height="240">
+        <noembed>Браузер не підтримує вбудовані об'єкти. <a href="media/clip2.mp4">Завантажити відео</a></noembed>
+      </object>
+      <figcaption>&lt;object&gt; з &lt;param&gt; і запасним &lt;embed&gt;</figcaption>
+    </figure>
+    <figure>
+      <iframe src="canvas.html" width="320" height="240" title="Сторінка canvas у вбудованому фреймі">Ваш браузер не підтримує iframe</iframe>
+      <figcaption>&lt;iframe&gt;: сторінка лабораторної №8</figcaption>
+    </figure>
+
+    <p><a href="menu.html">Перейти до меню сайту</a></p>
+  </main>
+</div></div>
+</body>
+</html>

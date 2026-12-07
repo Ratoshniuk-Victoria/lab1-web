@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Script-Type" content="text/javascript">
+  <meta name="Author" content="Ратошнюк Вікторія Василівна">
+  <meta name="Description" content="Лабораторна №7. Динамічні елементи сторінки на JavaScript">
+  <meta name="Keywords" content="JavaScript, події, регулярні вирази, масиви, МебліДім">
+  <title>JavaScript «МебліДім»</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    textarea.out { width: 95%; height: 110px; font-family: monospace; }
+    #log { height: 150px; width: 95%; font-family: monospace; font-size: 12px; }
+    #scrollbox { height: 70px; overflow: auto; border: 1px solid #8b5a2b; padding: 4px; width: 60%; }
+    #dragme { display: inline-block; padding: 6px 10px; background: #e8dcc8; border: 1px solid #8b5a2b; cursor: move; }
+    #dropzone { display: inline-block; min-width: 160px; min-height: 40px; border: 2px dashed #8b5a2b; padding: 8px; margin-left: 10px; vertical-align: middle; }
+    .pic { transition: transform .2s; margin-right: 8px; }
+    .ev { cursor: pointer; }
+    fieldset { margin: 10px 0; }
+  </style>
+  <script src="js.js"></script>
+</head>
+<body onload="onBodyLoad()" onunload="onBodyUnload()" onbeforeprint="log('onbeforeprint')" onafterprint="log('onafterprint')"
+      onblur="log('onblur: вікно втратило фокус')" onfocus="log('onfocus: вікно отримало фокус')" onerror="log('onerror: сталася помилка')"
+      onhashchange="log('onhashchange (haschange): змінено #-частину адреси')" onmessage="log('onmessage: отримано повідомлення')"
+      onoffline="log('onoffline: автономний режим')" ononline="log('ononline: з\'єднання з мережею є')"
+      onpagehide="log('onpagehide')" onpageshow="log('onpageshow')" onpopstate="log('onpopstate: змінено історію')"
+      onresize="log('onresize: ' + innerWidth + '×' + innerHeight)" onstorage="log('onstorage')" onredo="log('onredo')" onundo="log('onundo')">
+<div id="page"><div class="wrapper">
+<div id="top-note">Варіант 15</div>
+  <nav id="site-nav">
+    <a href="index.html">Автор</a> | <a href="firm.html">Про фірму</a> | <a href="news.html">Новини</a> | <a href="lists.html">Списки</a> | <a href="tables.html">Таблиці</a> | <a href="forms.html">Форми</a> | <a href="svg.html">SVG</a> | <a href="js.html">JavaScript</a> | <a href="canvas.html">Canvas</a> | <a href="media.html">Медіа</a> | <a href="menu.html">Меню</a>
+  </nav>
+  <main id="js-main">
+    <h1 class="ev" id="h1ev">Лабораторна №7. JavaScript-сценарії</h1>
+
+    <h2>Журнал подій (завдання 1, 2)</h2>
+    <p>Події вікна обробляє тег &lt;body&gt;: змініть розмір вікна, перемкніть вкладку, натисніть Ctrl+P, змініть #-частину адреси тощо.</p>
+    <textarea id="log" readonly></textarea>
+    <p><button type="button" onclick="document.getElementById('log').value=''">Очистити журнал</button>
+       <button type="button" onclick="location.hash='#t'+Date.now()">Змінити #hash</button>
+       <button type="button" onclick="window.postMessage('hello','*')">Надіслати message</button>
+       <button type="button" onclick="history.pushState({}, '', '#p'+Date.now()); history.back()">popstate</button>
+       <button type="button" onclick="nonExistentFunction()">Викликати помилку</button></p>
+
+    <h2>2. Події елементів: кліки та миша</h2>
+    <h2 class="ev" id="h2ev">Заголовок H2 (клік, подвійний клік, наведення)</h2>
+    <h3 class="ev" id="h3ev">Заголовок H3</h3>
+    <h4 class="ev" id="h4ev">Заголовок H4</h4>
+    <p><b class="ev" id="bev">Жирний текст B</b> та <i class="ev" id="iev">курсив I</i> — спробуйте клік, mousedown/up, колесо миші.</p>
+    <p>
+      <span id="dragme" draggable="true">Перетягни мене</span><span id="dropzone">Зона скидання</span>
+    </p>
+    <div id="scrollbox"><p>Прокручуйте цей блок (onscroll).<br>Рядок 1<br>Рядок 2<br>Рядок 3<br>Рядок 4<br>Рядок 5<br>Рядок 6<br>Рядок 7<br>Рядок 8<br>Рядок 9<br>Рядок 10</p></div>
+
+    <h2>4. Події миші для малюнків</h2>
+    <img class="pic" src="images/logo.png" alt="Логотип" width="200" height="67">
+    <img class="pic" src="images/marker.png" alt="Маркер" width="40" height="40">
+    <img class="pic" src="images/order_btn_png.png" alt="Кнопка замовлення" width="100">
+
+    <h2>3. Run Task (завдання 3.4 — час звернення до сторінки)</h2>
+    <form onsubmit="return false">
+      <button type="button" onclick="runTask()">Run Task</button><br>
+      <textarea id="taskout" class="out" readonly></textarea>
+    </form>
+
+    <h2>5. Пошук за регулярними виразами</h2>
+    <form onsubmit="return false">
+      <textarea id="srctext" class="out">Гаразд, гарні Меблі готові: у 2026 році продано 129 диванів і 12.5 тис. стільців, ціна 15000 грн. Горіхові шафи й столи у Чернівцях. Гості, гілки, гори — в Україні.</textarea><br>
+      Слово починається на <input id="ch1" size="1" maxlength="1" value="г"> і закінчується на <input id="ch2" size="1" maxlength="1" value="і">
+      <button type="button" onclick="searchText()">Пошук інформації</button><br>
+      <textarea id="searchout" class="out" readonly></textarea>
+    </form>
+
+    <h2>6.15. Array Task</h2>
+    <p>Обчислити суму елементів масиву на парних позиціях та добуток — на непарних.</p>
+    <form onsubmit="return false">
+      A = <input id="arr" size="40" value="3, -2, 5, 4, -1, 7, 2, 6">
+      <button type="button" onclick="randomArray()">Випадковий масив</button>
+      <button type="button" onclick="arrayTask()">Array Task</button><br>
+      <textarea id="arrout" class="out" readonly></textarea>
+    </form>
+
+    <p><a href="menu.html">Перейти до меню сайту</a></p>
+  </main>
+</div></div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="Author" content="Ратошнюк Вікторія Василівна">
+  <meta name="Description" content="Форма замовлення меблів фірми МебліДім">
+  <meta name="Keywords" content="форми, меблі, МебліДім, замовлення">
+  <title>Форма замовлення «МебліДім»</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function showMsg(text, ok) {
+      var o = document.getElementById('result');
+      o.value = text;
+      o.className = ok ? 'msg-ok' : 'msg-err';
+    }
+    /* Контроль введених даних при натисканні кнопки відправки */
+    function validateForm(e) {
+      var f = document.forms['orderform'];
+      if (e.submitter && e.submitter.name === 'draft') {
+        showMsg('Чернетку збережено (без перевірки).', true);
+        return false;
+      }
+      var errs = [];
+      if (f.elements['cname'].value.trim().length < 2) errs.push("Ім'я: мінімум 2 символи.");
+      if (!/^\+?\d{10,13}$/.test(f.elements['phone'].value.trim())) errs.push('Телефон: 10-13 цифр, можна з +.');
+      if (f.elements['kind'].value === '') errs.push('Оберіть вид меблів.');
+      if (f.elements['brand'].value.trim() === '') errs.push('Вкажіть марку.');
+      if (f.elements['material'].value === '') errs.push('Оберіть матеріал.');
+      if (f.elements['supplier'].value.trim().length < 3) errs.push('Постачальник: мінімум 3 символи.');
+      if (f.elements['notes'].value.trim().length < 10) errs.push('Коментар: мінімум 10 символів.');
+      if (errs.length) { showMsg(errs.join(' '), false); return false; }
+      showMsg('Дані введено правильно. Ціна: ' + f.elements['price'].value + ' грн (відправку на сервер вимкнено).', true);
+      return false;
+    }
+  </script>
+</head>
+<body>
+<div id="page"><div class="wrapper">
+<div id="top-note">Варіант 15</div>
+
+  <nav id="site-nav">
+    <a href="index.html">Автор</a> |
+    <a href="firm.html">Про фірму</a> |
+    <a href="news.html">Новини</a> |
+    <a href="lists.html">Списки</a> |
+    <a href="tables.html">Таблиці</a> |
+    <a href="forms.html">Форми</a> |
+    <a href="menu.html">Меню</a>
+  </nav>
+
+  <main id="forms-main">
+    <h1>Форма замовлення меблів «МебліДім»</h1>
+
+    <details lang="uk" open title="Правила заповнення">
+      <summary>Правила заповнення</summary>
+      <p class="hint">Поля, позначені <em>*</em>, обов'язкові. Дані перевіряються при натисканні кнопки «Відправити інформацію».</p>
+    </details>
+
+    <!-- form: id target name autocomplete accept-charset dir -->
+    <form id="orderform" name="orderform" action="#" target="_self" autocomplete="on" accept-charset="utf-8" dir="ltr" onsubmit="return validateForm(event)">
+      <!-- input hidden -->
+      <input type="hidden" id="firm" name="firm" value="МебліДім" class="inp" dir="ltr">
+
+      <!-- fieldset: style class dir -->
+      <fieldset style="margin-bottom: 15px;" class="fs" dir="ltr">
+        <legend>Контактна інформація</legend>
+        <!-- label: class dir lang -->
+        <label for="cname" class="lbl" dir="ltr" lang="uk">Ім'я <em>*</em></label>
+        <!-- input: dir id name width src multiple autofocus autocomplete formmethod step required class max -->
+        <input type="text" id="cname" name="cname" class="inp" dir="ltr" autofocus autocomplete="name" required placeholder="Петро Степанович"><br>
+        <label for="phone" class="lbl" dir="ltr" lang="uk">Телефон <em>*</em></label>
+        <input type="tel" id="phone" name="phone" class="inp" dir="ltr" autocomplete="tel" required pattern="\+?\d{10,13}" placeholder="+380xxxxxxxxx"><br>
+      </fieldset>
+
+      <fieldset style="margin-bottom: 15px;" class="fs" dir="ltr">
+        <legend>Товар</legend>
+        <label for="kind" class="lbl" dir="ltr" lang="uk">Вид <em>*</em></label>
+        <!-- select: class lang title autofocus required; optgroup; option: id dir lang label -->
+        <select id="kind" name="kind" class="sel" lang="uk" title="Вид меблів" autofocus required>
+          <option id="o0" dir="ltr" lang="uk" label="Оберіть..." value="">Оберіть...</option>
+          <optgroup label="Меблі для дому">
+            <option id="o1" dir="ltr" lang="uk" label="Диван" value="sofa">Диван</option>
+            <option id="o2" dir="ltr" lang="uk" label="Ліжко" value="bed">Ліжко</option>
+            <option id="o3" dir="ltr" lang="uk" label="Шафа" value="wardrobe">Шафа</option>
+          </optgroup>
+          <optgroup label="Меблі для офісу">
+            <option id="o4" dir="ltr" lang="uk" label="Стіл" value="table">Стіл</option>
+            <option id="o5" dir="ltr" lang="uk" label="Крісло" value="chair">Крісло</option>
+          </optgroup>
+        </select><br>
+        <label for="brand" class="lbl" dir="ltr" lang="uk">Марка <em>*</em></label>
+        <input type="text" id="brand" name="brand" class="inp" dir="ltr" required placeholder="Комфорт"><br>
+        <label for="material" class="lbl" dir="ltr" lang="uk">Матеріал <em>*</em></label>
+        <select id="material" name="material" class="sel" lang="uk" title="Матеріал" required>
+          <option id="m0" dir="ltr" lang="uk" label="Оберіть..." value="">Оберіть...</option>
+          <option id="m1" dir="ltr" lang="uk" label="Дуб" value="oak">Дуб</option>
+          <option id="m2" dir="ltr" lang="uk" label="Бук" value="beech">Бук</option>
+          <option id="m3" dir="ltr" lang="uk" label="ДСП" value="dsp">ДСП</option>
+          <option id="m4" dir="ltr" lang="uk" label="Тканина" value="fabric">Тканина</option>
+        </select><br>
+        <label for="supplier" class="lbl" dir="ltr" lang="uk">Постачальник <em>*</em></label>
+        <input type="text" id="supplier" name="supplier" class="inp" dir="ltr" required placeholder="ТОВ «ДревПром»"><br>
+        <label for="price" class="lbl" dir="ltr" lang="uk">Ціна, грн</label>
+        <input type="range" id="price" name="price" class="inp" dir="ltr" min="500" max="30000" step="100" value="5000" oninput="document.getElementById('price-out').value = this.value">
+        <!-- output: for style form lang -->
+        <output id="price-out" name="price-out" for="price" style="font-weight: bold; color: darkred;" form="orderform" lang="uk">5000</output><br>
+        <label for="photos" class="lbl" dir="ltr" lang="uk">Фото</label>
+        <input type="file" id="photos" name="photos" class="inp" dir="ltr" multiple autocomplete="off"><br>
+      </fieldset>
+
+      <fieldset style="margin-bottom: 15px;" class="fs" dir="ltr">
+        <legend>Додатково</legend>
+        <label for="notes" class="lbl" dir="ltr" lang="uk">Коментар <em>*</em></label>
+        <!-- textarea: id title required lang style minlength name -->
+        <textarea id="notes" name="notes" title="Побажання до замовлення" required lang="uk" style="height: 80px;" minlength="10" placeholder="Мінімум 10 символів"></textarea><br>
+        <label for="stock" class="lbl" dir="ltr" lang="uk">Наявність на складі</label>
+        <!-- meter: optimum class dir low max -->
+        <meter id="stock" min="0" max="100" low="20" optimum="80" value="65" class="stock" dir="ltr">65%</meter>
+        <!-- keygen: class title autofocus keytype form (застарілий, браузери не показують) -->
+        <keygen name="key" class="keygen" title="Ключ" autofocus keytype="rsa" form="orderform">
+      </fieldset>
+
+      <p>
+        <!-- button: formtarget name autofocus formnovalidate -->
+        <button type="submit" name="draft" formtarget="_self" autofocus formnovalidate>Зберегти чернетку</button>
+        <input type="submit" value="Відправити інформацію" class="inp" dir="ltr">
+        <input type="image" id="img-submit" name="imgsubmit" class="inp" dir="ltr" src="images/logo.png" alt="Надіслати" width="150" formmethod="post">
+      </p>
+      <p><output id="result" name="result" for="cname phone kind brand material supplier notes" form="orderform" style="font-weight: bold;" lang="uk"></output></p>
+    </form>
+
+    <p><a href="menu.html">Перейти до меню сайту</a></p>
+  </main>
+
+</div></div>
+</body>
+</html>

@@ -101,3 +101,32 @@ table.tbl { border-collapse: collapse; table-layout: auto; empty-cells: show;
 .d-row { display: table-row; }
 .d-cell { display: table-cell; border: 1px solid #8b5a2b; padding: 4px; }
 .d-inline-table { display: inline-table; border: 1px solid #8b5a2b; margin-top: 10px; }
+
+
+/* ===== Лабораторна №5: форми, шрифти, текст, пристрої, звук ===== */
+/* --- Шрифти --- */
+#forms-main { font-family: sans-serif; font-weight: 400; font-size-adjust: 0.5; font-stretch: normal; }
+#forms-main h1 { font-family: 'Lucida Sans Unicode', sans-serif; font-weight: lighter; }
+#forms-main label { font-family: 'Gill Sans', sans-serif; width: 150px; display: inline-block; margin: 6px; vertical-align: top; }
+#forms-main legend { font-family: 'Arial Narrow Bold', sans-serif; font-variant: small-caps; font-stretch: extra-condensed;
+                     text-decoration: underline; text-shadow: #999999 1px 1px 2px; font-weight: 400; }
+#forms-main .fs { font-family: 'Lucida Sans Regular', sans-serif; font-stretch: extra-expanded; }
+#forms-main em { font-style: normal; color: #ff0000; font-weight: 400; }
+#forms-main .hint { font: menu; font-variant: small-caps; font-style: normal; }
+/* --- Текст --- */
+#forms-main output { text-align: right; word-spacing: 4px; white-space: pre; display: inline-block; }
+#forms-main .inp, #forms-main textarea { width: 249px; }
+#forms-main .sel { width: 254px; }
+#forms-main input[type=range] { width: 200px; }
+#forms-main input[type=submit], #forms-main input[type=image] { width: 170px; }
+#forms-main input:focus, #forms-main textarea:focus { background-color: #eaeaea; }
+.msg-ok { color: darkgreen; } .msg-err { color: darkred; }
+/* --- Пристрої (друк) --- */
+@page { size: auto; marks: none; }
+#forms-main p { widows: 2; orphans: 2; }
+#forms-main details { page-break-before: always; page-break-after: always; }
+/* --- Звук (aural, застарілі властивості) --- */
+#forms-main .aural { volume: 80%; volume: x-loud; cue-after: url("ding.wav"); cue-before: url("ding.wav");
+  pause-before: 500ms; cue: url("ding.wav") url("ding.wav"); azimuth: center-right; azimuth: right-side;
+  elevation: below; speech-rate: x-fast; speech-rate: x-slow; pitch-range: 50; pitch: x-low; stress: 50;
+  speak-numeral: continuous; speak-punctuation: none; }

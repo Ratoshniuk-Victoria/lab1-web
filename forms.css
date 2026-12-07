@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Стилі для Лабораторної роботи №5 (Варіант 15)
+   Обов'язкові властивості для шрифтів, тексту, пристроїв (paged media) та звуку (aural)
+   ========================================================================== */
+
+/* --- 1. ШРИФТИ (Fonts) --- */
+body {
+    font-family: 'Lucida Sans Unicode', 'Lucida Sans Regular', sans-serif;
+    font-weight: 400;
+    font-size-adjust: 0.52;
+    font-style: normal;
+    font-stretch: normal;
+    background-color: #f4f6f9;
+    color: #1f2933;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.nav-menu {
+    font: menu;
+    font-stretch: extra-expanded;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #e2e8f0;
+    border-radius: 4px;
+}
+
+.main-title {
+    font-family: 'Arial Narrow Bold', 'Gill Sans', sans-serif;
+    font-variant: small-caps;
+    font-stretch: extra-condensed;
+    text-shadow: #94a3b8 2px 2px 3px;
+    color: #0f172a;
+}
+
+legend {
+    font-family: 'Gill Sans', sans-serif;
+    font-weight: 400;
+    font-variant: small-caps;
+    text-decoration: underline;
+    padding: 0 8px;
+    color: #1e3a8a;
+}
+
+.meter-note, .hint-text {
+    font-family: 'Lucida Sans Regular', sans-serif;
+    font-weight: lighter;
+    font-style: normal;
+}
+
+/* --- 2. ТЕКСТ (Text) --- */
+.field-label {
+    display: inline-block;
+    width: 220px;
+    text-align: right;
+    padding-right: 12px;
+    vertical-align: top;
+    font-weight: 400;
+    word-spacing: 2px;
+}
+
+.site-footer {
+    text-align: right;
+    text-decoration: underline;
+    word-spacing: 3px;
+    margin-top: 25px;
+    font-size: 0.9em;
+}
+
+.preformatted-terms {
+    white-space: pre;
+    font-family: 'Lucida Sans Unicode', sans-serif;
+    background-color: #eef2f6;
+    padding: 8px;
+    border-left: 3px solid #3b82f6;
+}
+
+/* --- ЕЛЕМЕНТИ ФОРМИ --- */
+.form-row {
+    margin-bottom: 14px;
+}
+
+.input-text, .input-tel, .select-box, textarea {
+    width: 280px;
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-family: sans-serif;
+}
+
+.input-text:focus, .input-tel:focus, textarea:focus, .select-box:focus {
+    background-color: #eff6ff;
+    outline: 2px solid #3b82f6;
+}
+
+.btn-submit, .btn-draft {
+    padding: 10px 18px;
+    font-family: 'Lucida Sans Unicode', sans-serif;
+    font-variant: small-caps;
+    cursor: pointer;
+    border-radius: 4px;
+    border: none;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.btn-submit {
+    background-color: #1d4ed8;
+    color: #ffffff;
+}
+
+.btn-draft {
+    background-color: #64748b;
+    color: #ffffff;
+}
+
+.btn-image {
+    vertical-align: middle;
+    margin-right: 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+}
+
+/* --- 3. ПРИСТРОЇ / ДРУК (Paged Media) --- */
+@page {
+    size: auto;
+    marks: none;
+}
+
+.page-break-section {
+    page-break-before: always;
+    page-break-after: always;
+}
+
+p, fieldset {
+    widows: 3;
+    orphans: 3;
+}
+
+/* --- 4. ЗВУК / МОВЛЕННЄВІ СИНТЕЗАТОРИ (Aural CSS) --- */
+@media speech, aural {
+    body {
+        volume: 80%;
+        speech-rate: x-slow;
+        pitch: x-low;
+        pitch-range: 40;
+        stress: 50;
+        speak-numeral: continuous;
+        speak-punctuation: none;
+    }
+
+    .main-title {
+        volume: x-loud;
+        azimuth: center-right;
+        elevation: below;
+        cue-before: url("beep-start.wav");
+        cue-after: url("beep-end.wav");
+    }
+
+    legend {
+        pause-before: 300ms;
+        cue: url("section.wav");
+        azimuth: right-side;
+        speech-rate: x-fast;
+    }
+}
